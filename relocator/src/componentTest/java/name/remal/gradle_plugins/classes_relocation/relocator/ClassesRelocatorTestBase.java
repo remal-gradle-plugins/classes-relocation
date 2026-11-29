@@ -413,24 +413,26 @@ public abstract class ClassesRelocatorTestBase {
     private static final ClassLoader TEST_LOGIC_BASE_CLASS_LOADER = new ClassLoader(null) {
         @Override
         protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-            Class<?> clazz = findLoadedClass(name);
+            synchronized (getClassLoadingLock(name)) {
+                Class<?> clazz = findLoadedClass(name);
 
-            if (clazz == null) {
-                try {
-                    clazz = findClass(name);
-                } catch (ClassNotFoundException ignored) {
-                    // do nothing
+                if (clazz == null) {
+                    try {
+                        clazz = findClass(name);
+                    } catch (ClassNotFoundException ignored) {
+                        // do nothing
+                    }
                 }
-            }
 
-            if (clazz != null) {
-                if (resolve) {
-                    resolveClass(clazz);
+                if (clazz != null) {
+                    if (resolve) {
+                        resolveClass(clazz);
+                    }
+                    return clazz;
                 }
-                return clazz;
-            }
 
-            return super.loadClass(name, resolve);
+                return super.loadClass(name, resolve);
+            }
         }
 
         @Override
@@ -451,24 +453,26 @@ public abstract class ClassesRelocatorTestBase {
 
         @Override
         protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-            Class<?> clazz = findLoadedClass(name);
+            synchronized (getClassLoadingLock(name)) {
+                Class<?> clazz = findLoadedClass(name);
 
-            if (clazz == null) {
-                try {
-                    clazz = findClass(name);
-                } catch (ClassNotFoundException ignored) {
-                    // do nothing
+                if (clazz == null) {
+                    try {
+                        clazz = findClass(name);
+                    } catch (ClassNotFoundException ignored) {
+                        // do nothing
+                    }
                 }
-            }
 
-            if (clazz != null) {
-                if (resolve) {
-                    resolveClass(clazz);
+                if (clazz != null) {
+                    if (resolve) {
+                        resolveClass(clazz);
+                    }
+                    return clazz;
                 }
-                return clazz;
-            }
 
-            return super.loadClass(name, resolve);
+                return super.loadClass(name, resolve);
+            }
         }
 
         static {
