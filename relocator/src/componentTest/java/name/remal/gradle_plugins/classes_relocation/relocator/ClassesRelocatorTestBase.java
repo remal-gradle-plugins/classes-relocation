@@ -70,7 +70,7 @@ import org.objectweb.asm.tree.TypeInsnNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
 @CustomLog
-@SuppressWarnings("Slf4jSignOnlyFormat")
+@SuppressWarnings({"Slf4jSignOnlyFormat", "PreferCharsetOverload"}) // setEncoding(Charset) is private
 public abstract class ClassesRelocatorTestBase {
 
     private static final String TO_RELOCATE_SUBPACKAGE_NAME = "to_relocate";
