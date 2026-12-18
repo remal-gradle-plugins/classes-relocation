@@ -38,6 +38,7 @@ class RelocationOutputImpl implements RelocationOutput {
     private final boolean preserveFileTimestamps;
 
     @SneakyThrows
+    @SuppressWarnings("PreferCharsetOverload") // ZipArchiveOutputStream.setEncoding(Charset) is private
     public RelocationOutputImpl(
         Path targetJarPath,
         Charset metadataCharset,
